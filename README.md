@@ -36,7 +36,7 @@ The top bar's right side reads:
 SOL-ECL · VII :: -052.27E · -551.97S · -136.08N
 ```
 
-These are the real position of the star **Shaula A** (λ Scorpii), as Cartesian coordinates centred on the Sun:
+These are the real position of the star **Shaula A** (λ Scorpii), as Cartesian coordinates centred on the Sun, in **light-years**:
 
 - **SOL-ECL**: the frame is the solar ecliptic, measured from the Sun.
 - **E**: the axis towards the vernal equinox.

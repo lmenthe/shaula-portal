@@ -1,0 +1,10 @@
+// Cloudflare settings for the shaula.systems portal.
+// The Worker serves the files in public/ as a plain static site; there is no code.
+// "name" must match the Worker's name in the Cloudflare dashboard.
+{
+  "name": "shaula-portal",
+  "compatibility_date": "2025-12-01",
+  "assets": {
+    "directory": "./public"
+  }
+}

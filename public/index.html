@@ -162,8 +162,6 @@
     .site-addr { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--dim); overflow-wrap: anywhere; }
 
 
-    .note { margin: 1.6rem 0 0; font-size: var(--fs-small); color: var(--dim); }
-
     /* ---------- footer ---------- */
     .sitefoot {
       text-align: center; padding: 1.2rem; border-top: 1px solid var(--rule);
@@ -189,7 +187,8 @@
       main { padding: 1rem .9rem 3rem; }
       .hero { padding: 1.4rem 1.2rem 1.2rem; margin-bottom: 1.6rem; }
     }
-    @media (max-width: 420px) {
+    /* the coordinates in the top bar need about 640px with the logo; hide them on narrower screens */
+    @media (max-width: 680px) {
       .status { display: none; }
     }
   </style>
@@ -202,14 +201,14 @@
       <span class="brand-ring" aria-hidden="true"></span>
       <span class="brand-text">SHAULA<span class="brand-sub">SYSTEMS</span></span>
     </a>
-    <span class="status">ALL RELAYS NOMINAL</span>
+    <span class="status">SOL-ECL · VII :: -052.27E · -551.97S · -136.08N</span>
   </header>
 
   <main>
     <section class="hero">
       <div class="hero-kicker">Command Center · Central Gateway</div>
       <div class="hero-title">SHAULA <span>SYSTEMS</span></div>
-      <p class="hero-prose">The network of the Shaula system. Choose a station service below to open its terminal.</p>
+      <p class="hero-prose">Choose a service below to open its terminal. Each service has its own sign-in.</p>
     </section>
 
     <h1 class="section-label">// Station services</h1>
@@ -236,7 +235,6 @@
       </a>
     </nav>
 
-    <p class="note">Each service has its own sign-in.</p>
   </main>
 
   <footer class="sitefoot">

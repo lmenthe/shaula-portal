@@ -4,6 +4,8 @@
 {
   "name": "shaula-portal",
   "compatibility_date": "2025-12-01",
+  // Serve only on shaula.systems, not on the *.workers.dev test address.
+  "workers_dev": false,
   "assets": {
     "directory": "./public"
   }

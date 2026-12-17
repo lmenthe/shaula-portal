@@ -11,7 +11,7 @@
   <!-- the apps' binary-star favicon, inline so the page is one file -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23020306'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23ffb627' stroke-width='2.5'/%3E%3Ccircle cx='13.5' cy='16' r='3' fill='%23ffb627'/%3E%3Ccircle cx='19.5' cy='16' r='2' fill='%2345e3ff'/%3E%3C/svg%3E">
   <style>
-    /* Shaula Systems portal: a static page on Cloudflare. Colours, fonts, top bar, logo, hero banner, panels, buttons and
+    /* Shaula Systems portal: a static page on Cloudflare. Colours, fonts, top bar, logo, hero banner, panels and
        footer are copied by value from the three apps (Comms' comms.css, after the 19 Nov 2026 style tidy-up). */
     :root {
       --bg: #020306;
@@ -129,19 +129,28 @@
       letter-spacing: var(--ls-wide); text-transform: uppercase; color: var(--amber-dim);
     }
 
-    /* the three sites: graphite panels, each one link */
+    /* the three sites: graphite panels, each one link, that act as large buttons. They copy the apps' amber outlined
+       button (.btn.ghost in comms.css / datanet.css): hover tints the panel amber and lights the glow; while held, the
+       press look (2026-12-04) drops it 1px, lays a shadow inside its top edge and pulls the glow in tight. It comes on
+       at once and eases off over 0.12s, so even a quick click shows. The touchstart line at the end makes iPhones show it. */
+    @property --tint { syntax: "<color>"; inherits: false; initial-value: transparent; }   /* so the tint can fade */
     .sites { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1.2rem; }
     .site {
+      --tint: transparent;
       display: flex; flex-direction: column; gap: .5rem; min-width: 0;
       padding: 1.1rem 1.2rem 1.2rem; color: var(--text);
-      background-color: var(--panel); background-image: var(--sheen);
-      border: 1px solid var(--line);
+      background-color: var(--panel); background-image: linear-gradient(var(--tint), var(--tint)), var(--sheen);
+      border: 1px solid rgb(var(--amber-rgb) / 0.45); border-radius: var(--radius);
       box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 12px 30px rgb(0 0 0 / 0.5);
-      transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+      transition: transform .12s ease-out, box-shadow .12s ease-out, --tint .12s ease-out, border-color .12s ease-out;
     }
     .site:hover, .site:focus-visible {
-      border-color: var(--amber); transform: translateY(-2px); outline: none;
-      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 12px 30px rgb(0 0 0 / 0.5), 0 0 14px rgb(var(--amber-rgb) / 0.18);
+      --tint: rgb(var(--amber-rgb) / 0.12); border-color: var(--amber); outline: none;
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 12px 30px rgb(0 0 0 / 0.5), var(--glow-amber);
+    }
+    .site:active {
+      --tint: rgb(var(--amber-rgb) / 0.2); border-color: var(--amber); transition: none; transform: translateY(1px);
+      box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.85), 0 0 3px rgb(var(--amber-rgb) / 0.45);
     }
     .site-code { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: var(--ls-wide); text-transform: uppercase; color: var(--cyan); }
     .site h2 {
@@ -150,17 +159,8 @@
       color: var(--amber); text-shadow: var(--glow-amber);
     }
     .site p { margin: 0 0 .6rem; flex: 1; }
-    .site-foot { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; }
     .site-addr { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--dim); overflow-wrap: anywhere; }
 
-    /* the apps' solid amber button (drawn as a span: the whole panel is the link) */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; min-height: 1.8125rem; padding: 0 .675rem;
-      font-family: var(--font-mono); font-size: .82rem; font-weight: 700; line-height: 1.2;
-      letter-spacing: var(--ls-caps); text-transform: uppercase; white-space: nowrap;
-      color: var(--bg); background: var(--amber); border: 1px solid var(--amber); border-radius: var(--radius);
-    }
-    .site:hover .btn, .site:focus-visible .btn { background: var(--gold); box-shadow: var(--glow-amber); }
 
     .note { margin: 1.6rem 0 0; font-size: var(--fs-small); color: var(--dim); }
 
@@ -177,7 +177,7 @@
     @media (prefers-reduced-motion: reduce) {
       .blink, .hero-kicker::before { animation: none; }
       .site { transition: none; }
-      .site:hover, .site:focus-visible { transform: none; }
+      .site:active { transform: none; }
     }
 
     /* phones: the apps' phone sizes */
@@ -207,7 +207,7 @@
 
   <main>
     <section class="hero">
-      <div class="hero-kicker">Har-Vee Station · Central gateway online</div>
+      <div class="hero-kicker">Command Center · Central Gateway</div>
       <div class="hero-title">SHAULA <span>SYSTEMS</span></div>
       <p class="hero-prose">The network of the Shaula system. Choose a station service below to open its terminal.</p>
     </section>
@@ -218,21 +218,21 @@
         <span class="site-code">Archive · Har-Vee network</span>
         <h2>Datanet</h2>
         <p>The record archive for the Shaula system: people, places, ships and history.</p>
-        <span class="site-foot"><span class="site-addr">datanet.shaula.systems</span><span class="btn">Connect →</span></span>
+        <span class="site-addr">datanet.shaula.systems</span>
       </a>
 
       <a class="site" href="https://comms.shaula.systems/">
         <span class="site-code">Relay · Skewspace</span>
         <h2>Comms</h2>
         <p>Crew personnel files and secure transmissions, broadcasts and channels.</p>
-        <span class="site-foot"><span class="site-addr">comms.shaula.systems</span><span class="btn">Connect →</span></span>
+        <span class="site-addr">comms.shaula.systems</span>
       </a>
 
       <a class="site" href="https://map.shaula.systems/">
         <span class="site-code">Telemetry · Local relay</span>
         <h2>System Map</h2>
         <p>Charts, orbits and traffic for the Shaula system, live.</p>
-        <span class="site-foot"><span class="site-addr">map.shaula.systems</span><span class="btn">Connect →</span></span>
+        <span class="site-addr">map.shaula.systems</span>
       </a>
     </nav>
 
@@ -240,7 +240,11 @@
   </main>
 
   <footer class="sitefoot">
-    <span class="blink">&#9608;</span> <span>SHAULA NETWORK NOMINAL</span>
+    <span class="blink">&#9608;</span> <span>SHAULA SYSTEMS NOMINAL</span>
   </footer>
+  <script>
+    // lets iPhones show the panels' press look under a finger (as comms.js / datanet.js do for their buttons)
+    document.addEventListener("touchstart", () => {}, { passive: true });
+  </script>
 </body>
 </html>
